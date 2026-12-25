@@ -45,6 +45,12 @@ main{padding:10px 14px 60px;max-width:640px;margin:0 auto}
 .src{font-size:11px;color:#5b6675;margin-top:6px}
 .sorting{font-size:12px;color:var(--tx2);padding:2px 16px}
 .subtable{font-size:12px;color:var(--tx2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.promo-box{border-color:#3d4f2b;background:#141f12}
+.promo-box h2{font-size:15px;margin:0 0 4px}
+.promo-row{font-size:13px;margin:6px 0;line-height:1.5}
+.promo-period{color:var(--acc)}
+.promo-detail{font-size:11px;color:var(--tx2)}
+.promo-banner{font-size:12px;color:#c6f6d5;background:#0f2e21;border:1px solid #1d4d38;border-radius:10px;padding:6px 9px;margin:6px 0}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .bar button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:13px;cursor:pointer}
 .bar button.on{background:var(--acc);color:#08210f;border-color:transparent;font-weight:700}
@@ -81,73 +87,104 @@ footer{max-width:640px;margin:0 auto;padding:8px 16px 40px;font-size:11px;color:
 <footer id="foot"></footer>
 
 <script>
-/* ================= 費率資料（2026-11-21 查證） =================
-  來源：electrify.tw 彙整(2026-09-29更新)＋U-POWER 官網收費標準頁交叉印證
+/* ================= 費率資料（2026-12-25 查證） =================
+  來源：electrify.tw 聖誕／跨年整理(2026-12-24)＋各品牌官網／官方 FB 公告交叉核對
+  promos = 期間限定優惠：依裝置日期自動生效／失效（過期即不套用、不列入優惠區）
   summer/null = 夏月價格尚未公布，頁面顯示「待公告」
 ================================================================ */
 const RATES = [
  {id:"evostar", name:"星舟快充", billing:"跨時段分段計費",
   summer:{label:"6/1–9/30", peakw:[16,22], peak:"待公告", off:6.5, hol:8.0, holDay:"週末與國定假日全天", morningOff:false},
-  nonsummer:{label:"10/1–12/31 現行方案", peakw:[15,21], peak:13.5, off:5.8, hol:6.2, holDay:"週末與國定假日全天", morningOff:false},
+  nonsummer:{label:"10/1–5/31", peakw:[15,21], peak:13.5, off:5.8, hol:6.2, holDay:"週末與國定假日全天", morningOff:false},
+  holidayAsHol:true,
   offWin:"平日 00:00–14:59、21:00–23:59", peakWin:"平日 15:00–20:59", holNote:"週末／國定假日全天 6.2 元",
-  notes:["5.8 離峰與 6.2 假日為 2026/10/1–12/31 方案","夏月離峰 6.5、假日 8.0；夏月尖峰依官方公告"],
-  src:["https://starcharger.com.tw/news/announcement/3243/","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
+  promos:[{title:"深夜夜貓價", period:"即日起～2027/01/10", from:"2026-12-23", to:"2027-01-10", mode:"hours", days:[1,2,3,4,5], hw:[1,6], amount:5.2, label:"夜貓限定", detail:"週一至週五 01:00–05:59，全台 13 座指定專用站"}],
+  notes:["5.8 離峰與 6.2 假日為 2026/10/1–12/31 方案；2027/1/1–3/31 官方公告同價","深夜夜貓 5.2 至 2027/01/10（週一至週五 01:00–05:59、13 座專用站；國定假日是否排除未載明）"],
+  src:["https://starcharger.com.tw/news/3427/","https://starcharger.com.tw/news/announcement/3420/","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 
  {id:"kuo", name:"全國特急電", billing:"跨時段分段計費",
-  summer:{label:"6/1–9/30", peakw:[16,22], peak:"待公告", off:"待公告", hol:"待公告", holDay:"週末全天", morningOff:false},
+  summer:{label:"6/1–9/30", peakw:[16,22], peak:12.9, off:5.9, hol:5.9, holDay:"週末全天", morningOff:false},
   nonsummer:{label:"10/1–5/31", peakw:[15,21], peak:12.9, off:5.9, hol:5.9, holDay:"週末全天", morningOff:false},
+  holidayAsHol:true,
   offWin:"平日 00:00–15:00、21:00–24:00", peakWin:"平日 15:00–21:00", holNote:"週末全天 5.9 元",
-  notes:["平日尖峰 12.9 為主流品牌最低（來源：electrify.tw，官網僅公告離峰/週末 5.9）","夏月官方公告：離峰 5.9（平日 00:00–16:00、22:00–24:00 及週末全天）","假日＝週六日；國定假日依 App"],
-  src:["https://www.npcgas.com.tw/","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
+  promos:[{title:"聖誕連假全天 5.9", period:"12/25 00:00–12/27 23:59", from:"2026-12-25", to:"2026-12-27", mode:"allday", amount:5.9, label:"連假限定", detail:"3 天全天不分時段 5.9 元（10 站 200／240kW CCS1＋CCS2）；App 單次滿 30 度送 7 日內免費手工洗車"}],
+  notes:["非夏月方案 2026/10/1–12/31（官方公告）；12/25–12/27 行憲紀念連假全天 5.9","平日尖峰 12.9 為主流品牌最低；跨時段分段計費"],
+  src:["https://www.npcgas.com.tw/NewsDetail/76d9489b8c556262","https://www.facebook.com/npc.power.express/posts/122325911654107709"]},
 
  {id:"tail", name:"TAIL 特爾電力", billing:"跨時段分段計費",
-  summer:{label:"6/1–9/30", peakw:[16,22], peak:"待公告", off:"待公告", hol:"待公告", holDay:"週末", morningOff:true, morningWin:[0,6]},
-  nonsummer:{label:"10/1 起", peakw:[15,21], peak:13.8, off:6.5, hol:6.8, holDay:"週六 06:00–週日 23:59", morningOff:true, morningWin:[0,6], holUntil:"假日 6.8 優惠至 2026/12/31"},
-  offWin:"平日 21:00–隔日 14:59（週六 00:00–05:59 亦為 6.5 離峰）", peakWin:"平日 15:00–20:59", holNote:"假日 6.8 元（至 2026/12/31）",
-  notes:["假日優惠至 2026/12/31，之後假日價依官方公告","夏月價格依官方公告"],
+  summer:{label:"6/1–9/30", peakw:[16,22], peak:"待公告", off:"待公告", hol:"待公告", holDay:"週末", morningOff:true, morningWin:[0,6], morningOnlySat:true},
+  nonsummer:{label:"10/1 起", peakw:[15,21], peak:13.8, off:6.5, hol:6.8, holDay:"週六 06:00–週日 23:59", morningOff:true, morningWin:[0,6], morningOnlySat:true, holUntil:"假日 6.8 優惠至 2026/12/31"},
+  offWin:"平日 21:00–隔日 14:59（週六 00:00–05:59 亦為 6.5 離峰）", peakWin:"平日 15:00–20:59", holNote:"假日 6.8 元（優惠至 2026/12/31）",
+  notes:["假日優惠至 2026/12/31，2027 年費率待官方公告","「滿電玩台灣」每週精選站假日 6.0 元至 2027/01/31（依每週公告）","夏月價格依官方公告"],
   src:["https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 
  {id:"evo", name:"EVOASIS 星晴", billing:"跨時段分段計費（僅適用星晴指定站點）",
-  summer:{label:"6/1–9/30", peakw:[16,22], peak:14.9, off:6.5, hol:8.4, holDay:"週六日與國定假日", morningOff:true, morningWin:[0,7]},
-  nonsummer:{label:"10/1–5/31", peakw:[15,21], peak:14.9, off:6.5, hol:8.4, holDay:"週六日與國定假日", morningOff:true, morningWin:[0,7]},
+  summer:{label:"6/1–9/30", peakw:[16,22], peak:14.9, off:6.5, hol:8.4, holDay:"週六日與國定假日", morningOff:true, morningWin:[0,7], morningOnlySat:true},
+  nonsummer:{label:"10/1–5/31", peakw:[15,21], peak:14.9, off:6.5, hol:8.4, holDay:"週六日與國定假日", morningOff:true, morningWin:[0,7], morningOnlySat:true},
+  holidayAsHol:true,
   offWin:"平日 21:00–隔日 14:59（夏月 22:00–隔日 15:59）", peakWin:"平日 15:00–20:59（夏月 16:00–21:59）", holNote:"假日 8.4 元；週六 00:00–06:59 適用離峰 6.5 元；平日遇國定假日以 8.4 計",
-  extra:{title:"國道服務區（另一套費率）", off:10, peak:12.5, hol:10, desc:"平日尖峰 12.5 元，其餘時間與假日 10 元（非夏月尖峰同為 15:00–21:00）"},
-  notes:["夏月/非夏月同價，僅尖峰時段位移一小時（官方星晴電價頁）","訂閱 88/688 元方案享星晴 9 折、國道 75 折（折扣不適用尖峰）","僅適用指定星晴站點；其餘超充/慢充站不適用","跨時段依時段切換點分段計費"],
-  src:["https://www.evoasis.com.tw/post/activity-day_night","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
+  promos:[{title:"聖誕節星晴全天 6.5", period:"12/25 全天", from:"2026-12-25", to:"2026-12-25", mode:"allday", amount:6.5, label:"聖誕限定", detail:"全天 6.5（原假日 8.4）；訂閱 88／688 為 5.85／4.88；12/26–27 恢復假日 8.4；排除喜互惠二結店、頭屋 125K、台南市公有停車場"}],
+  extra:{title:"國道服務區（另一套費率）", off:10, peak:12.5, hol:10, desc:"平日尖峰 12.5 元，其餘時間與假日 10 元（非夏月尖峰 15:00–21:00；12/25–12/27 全時段離峰價）"},
+  notes:["夏月/非夏月同價，僅尖峰時段位移一小時（官方星晴電價頁）","國道服務區 12/25–12/27 全時段適用離峰價（公告未列金額，依 App）","訂閱 88/688 元方案享星晴 9 折、國道 75 折（折扣不適用尖峰）","首次訂閱送 88 元充電金至 2027/01/10","僅適用指定星晴站點；其餘超充/慢充站不適用"],
+  src:["https://www.evoasis.com.tw/post/activity-day_night","https://www.instagram.com/p/DhSY-85z_63/","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 
  {id:"upower", name:"U-POWER", billing:"起充時間決定整次費率",
   summer:{label:"5/16–10/15", peakw:[16,22], peak:13.5, off:"待公告", hol:"待公告", holDay:"依假日規則", morningOff:true, morningWin:[0,6]},
   nonsummer:{label:"10/16–5/15", peakw:[15,21], peak:13.5, off:6.9, hol:8.5, holDay:"依假日規則", morningOff:true, morningWin:[0,6]},
+  holidayAsHol:true,
   offWin:"平日 00:00–15:00、21:00–24:00", peakWin:"平日 15:00–21:00", holNote:"假日 8.5 元；假日與連假首日 00:00–05:59 適用離峰",
-  notes:["⚠ 起充當下時段決定整筆價格：20:57 起充＝整筆尖峰價","⚠ LUXGEN（及 BMW/LEXUS/M-Benz/TOYOTA）車廠 App 用戶：費率依車廠自有方案，非上表時段價","非會員全天 14 元；賓士展間站全天 12 元"],
+  notes:["⚠ 起充當下時段決定整筆價格：20:57 起充＝整筆尖峰價","⚠ LUXGEN（及 BMW/LEXUS/M-Benz/TOYOTA）車廠 App 用戶：費率依車廠自有方案，非上表時段價","非會員全天 14 元；賓士展間站全天 12 元","12/25–12/27 連假適用假日費率表（非額外降價）"],
   src:["https://www.u-power.com.tw/charge.html","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 
  {id:"evalue", name:"EVALUE 華城", billing:"跨時段分段計費（依功率分級）",
   summer:{label:"6/1–9/30", peakw:[16,22], peak:"待公告", off:"待公告", hol:"待公告", holDay:"假日全天", morningOff:false},
   nonsummer:{label:"10/1–5/31", peakw:[15,21], peak:13.5, off:6.6, hol:8.3, holDay:"假日全天", morningOff:false,
     tiers:[{label:"超充 240kW 以上", off:8.0, hol:9.0}]},
+  holidayAsHol:true,
   offWin:"平日 21:00–隔日 15:00", peakWin:"平日 15:00–21:00", holNote:"假日全天 8.3 元（快充 120–180kW）",
   extra:{title:"超充 240kW 以上", off:8.0, peak:13.5, hol:9.0, desc:"尖峰與快充同價 13.5 元，離峰／假日較貴"},
-  notes:["部分站樁不參與時間電價，以 App 顯示為準","夏月價格依官方公告"],
+  notes:["部分站樁不參與時間電價，以 App 顯示為準","12/25–12/27 適用假日費率表（快充 8.3／超充 9.0，非降價）","夏月價格依官方公告"],
   src:["https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 
  {id:"icharging", name:"iCharging 中興電工", billing:"站點個別定價",
   summer:{label:"站點個別定價", peakw:[15,21], peak:null, off:null, hol:null, holDay:"依站點", morningOff:false, noTou:true},
   nonsummer:{label:"站點個別定價", peakw:[15,21], peak:null, off:null, hol:null, holDay:"依站點", morningOff:false, noTou:true},
   offWin:"", peakWin:"", holNote:"",
-  notes:["官方公告原價 12 元/度","iParking App 會員價：國道服務區約 9.2–10 元、市區站約 8 元","部分市區站以每分鐘計費"],
-  src:["https://www.icharging.com.tw/tw/about/%E8%B2%BB%E7%8E%87%E8%AA%AA%E6%98%8E","https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
+  promos:[{title:"APP 上線限定 離峰 5.9", period:"2026/12/22–2027/01/04", from:"2026-12-22", to:"2027-01-04", mode:"offpeak", amount:5.9, label:"離峰限定", detail:"平日 00:00–15:00、21:00–24:00 及週六日全天；12/25、1/1（五）15:00–21:00 仍屬尖峰；排除合作場站及以分計費站"}],
+  notes:["官方公告原價 12 元/度；iCharging App 會員價：國道服務區約 9.2–10 元、市區站約 8 元","上線限定離峰 5.9 至 2027/01/04（以起充時間計費；國定假日不另計）","部分市區站以每分鐘 7 元計費（竹科、汐止PC、港墘、昆明、台北小巨蛋、富邦遼寧、南港展覽館2、台中科技大樓）","新會員註冊送 50 元充電金（至 2027/02/15）"],
+  src:["https://www.icharging.com.tw/tw/news-detail/57?kind=8","https://www.instagram.com/p/DhO8o9Lkysk/","https://www.icharging.com.tw/tw/about/%E8%B2%BB%E7%8E%87%E8%AA%AA%E6%98%8E"]},
+
+ {id:"tesla", name:"Tesla 超充", billing:"跨時段分段計費",
+  summer:{label:"全年", peakw:[16,22], peak:13, off:6, hol:7, holDay:"週末全天", morningOff:false},
+  nonsummer:{label:"全年", peakw:[16,22], peak:13, off:6, hol:7, holDay:"週末全天", morningOff:false},
+  offWin:"平日 22:00–隔日 15:59", peakWin:"平日 16:00–21:59", holNote:"週末全天 7 元（約 7 成站點）",
+  notes:["2026/7 起新制：平日離峰 6、平日尖峰 13、週末全天 7（涵蓋全台 80 站以上）","國道服務區等特定站點約 11 元；部分站點按分鐘計費；實際依車機／Tesla App 顯示為準","超時佔用／擁堵費另計（繁忙站充至 80% 未移車每分 15 元）"],
+  src:["https://electrify.tw/tesla-taiwan-supercharger-new-price","https://electrify.tw/supercharger/"]},
+
+ {id:"evrun", name:"EVRun", billing:"跨時段分段計費（會員優惠）",
+  summer:{label:"2026/12/1–2027/2/28", peakw:[15,21], peak:13.5, off:5.9, hol:5.9, holDay:"週六日全天", morningOff:false},
+  nonsummer:{label:"2026/12/1–2027/2/28", peakw:[15,21], peak:13.5, off:5.9, hol:5.9, holDay:"週六日全天", morningOff:false},
+  until:"2027-02-28",
+  offWin:"平日 00:00–15:00、21:00–24:00", peakWin:"平日 15:00–21:00", holNote:"假日全天 5.9 元",
+  notes:["優惠期間 2026/12/1–2027/2/28（會員價；過期後依官方公告）","適用 4 站：EVRun 士林、EVRun 中和、EVRun 新莊、國都 LEXUS 濱江","支援 EVRun／My Toyota／Lexus Plus／U-POWER／AmpGO"],
+  src:["https://electrify.tw/taiwan-ev-charging-deals-guide/","https://www.facebook.com/UPOWER.COM.TW/posts/1144629334990533"]},
 
  {id:"costco", name:"Costco 好市多（慢充）", billing:"單一費率",
-  summer:{label:"單一費率", peak:null, peak:null, off:5.8, hol:5.8, holDay:"全天單一價", morningOff:false, noTou:true},
-  nonsummer:{label:"單一費率", peak:null, peak:null, off:5.8, hol:5.8, holDay:"全天單一價", morningOff:false, noTou:true},
-  offWin:"", peakWin:"", holNote:"2026/11/9 起降為 5.8 元",
-  notes:["J1772／Type 2 慢充，購物時搭配補電","11/23–12/6 黑五期間 4.9 元/度"],
+  summer:{label:"單一費率", peak:null, peakw:[15,21], off:5.8, hol:5.8, holDay:"全天單一價", morningOff:false, noTou:true},
+  nonsummer:{label:"單一費率", peak:null, peakw:[15,21], off:5.8, hol:5.8, holDay:"全天單一價", morningOff:false, noTou:true},
+  offWin:"", peakWin:"", holNote:"自 2026/11/9 起降為 5.8 元",
+  notes:["J1772／Type 2 慢充，購物時搭配補電","11/23–12/6 黑五 4.9 元已結束（12/7 起恢復 5.8）","綁富邦聯名卡充電享 2% 好多金回饋"],
   src:["https://electrify.tw/taiwan-ev-charging-deals-guide/"]},
 ];
 
-const RATE_DATE = "2026-11-21";
+const RATE_DATE = "2026-12-25";
+/* 國定假日（週五）清單：供計價用；各品牌認定不同，icharging 國定假日不另計、TAIL/Tesla/EVRun 僅週末 */
+const HOLIDAYS = new Set([20261225, 20270101]);
 const fmt = n => (typeof n === "number" ? n.toFixed(n % 1 ? 1 : 0) : null);
+const dayNum = d => d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+const parseYMD = s => +s.replace(/-/g,"");
+const inWin = (d,a,z) => { const v=dayNum(d); return v>=parseYMD(a) && v<=parseYMD(z); };
+const daysLeft = (d,z) => { const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const [y,m,dd]=z.split("-").map(Number); return Math.round((new Date(y,m-1,dd)-t)/86400000); };
 function seasonOf(b, d){
   const m = d.getMonth()+1, day = d.getDate();
   const md = m*100+day;
@@ -158,15 +195,28 @@ function seasonOf(b, d){
   if(b.id==="icharging"||b.id==="costco") inSummer=false;
   return inSummer ? b.summer : b.nonsummer;
 }
+function activePromo(b, d){
+  return (b.promos||[]).find(p=>inWin(d,p.from,p.to));
+}
 function nowState(b, d){
+  if(b.until && dayNum(d)>parseYMD(b.until)) return {price:null, period:"優惠已結束", season:b.nonsummer, expired:true};
   if(b.id==="costco") return {price:b.nonsummer.off, period:"單一費率", season:b.nonsummer};
-  if(b.id==="icharging") return {price:null, period:"依站點", season:b.nonsummer};
   const se = seasonOf(b,d);
   const wd = d.getDay(), h = d.getHours();
-  const isHol = (wd===0||wd===6);
+  const weekend = (wd===0||wd===6);
+  const holDate = HOLIDAYS.has(dayNum(d));
+  const isHol = weekend || (holDate && b.holidayAsHol);
+  const pr = activePromo(b,d);
+  if(pr){
+    if(pr.mode==="allday") return {price:pr.amount, period:pr.label, season:se, promo:pr};
+    if(pr.mode==="hours" && pr.days.includes(wd) && h>=pr.hw[0] && h<pr.hw[1]) return {price:pr.amount, period:pr.label, season:se, promo:pr};
+  }
+  if(b.id==="icharging"){
+    if(pr && pr.mode==="offpeak" && (isHol || h<15 || h>=21)) return {price:pr.amount, period:pr.label, season:se, promo:pr};
+    return {price:null, period:"依站點", season:se};
+  }
   if(isHol){
-    if(se.morningOff && h>=se.morningWin[0] && h<se.morningWin[1]) return {price:se.off, period:"假日離峰", season:se};
-    if(typeof se.peak==="number" && !se.noTou && se.peak!==se.hol) return {price:se.hol, period:"假日", season:se};
+    if(se.morningOff && (!se.morningOnlySat || wd===6) && h>=se.morningWin[0] && h<se.morningWin[1]) return {price:se.off, period:"假日離峰", season:se};
     return {price:se.hol, period:"假日", season:se};
   }
   const [ps,pe] = se.peakw;
@@ -185,30 +235,40 @@ function renderRates(){
   });
   document.getElementById("sorting").textContent =
     `💰 依「此刻價格」由低至高排序（${now.toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"})} 更新）`;
+  const activeAll = RATES.flatMap(b=>(b.promos||[]).filter(p=>inWin(now,p.from,p.to)).map(p=>({b,p})));
+  activeAll.sort((a,z)=>parseYMD(a.p.to)-parseYMD(z.p.to));
+  const promoBox = activeAll.length ? `<div class="card promo-box"><h2>🎉 期間限定優惠</h2>${activeAll.map(({b,p})=>
+      `<div class="promo-row"><b>${b.name}</b>｜${p.title}｜<span class="promo-period">${p.period}</span>（${daysLeft(now,p.to)<=0?"今日最後一天":"剩 "+daysLeft(now,p.to)+" 天"}）<br><span class="promo-detail">${p.detail||""}</span></div>`).join("")}
+      <p class="notes">依裝置日期自動判定，過期優惠自動下架；實際以各品牌 App 為準。</p></div>` : "";
   const main = document.getElementById("main");
-  main.innerHTML = rows.map(({b,st})=>{
+  main.innerHTML = promoBox + rows.map(({b,st})=>{
     const se = st.season;
     const priceTxt = typeof st.price==="number" ? fmt(st.price) : "—";
     const isCurSeason = se===b.nonsummer;
+    const pr = activePromo(b, now);
+    const prBanner = pr ? `<div class="promo-banner">🎉 ${pr.title}｜${pr.period}${pr.detail?`｜${pr.detail}`:""}</div>` : "";
+    const gridOff = typeof se.off==="number" ? se.off : (pr&&pr.mode==="offpeak" ? pr.amount : null);
+    const gridHol = typeof se.hol==="number" ? se.hol : (pr&&pr.mode==="offpeak" ? pr.amount : null);
     const grid = `
       <div class="grid">
-        <div class="kv${typeof se.off!=="number"?" dim":""}"><span>平日離峰</span><b>${fmt(se.off)??"待公告"}</b></div>
+        <div class="kv${gridOff===null?" dim":""}"><span>平日離峰</span><b>${gridOff===null?"待公告":fmt(gridOff)}</b></div>
         <div class="kv${typeof se.peak!=="number"?" dim":""}"><span>平日尖峰</span><b>${fmt(se.peak)??"待公告"}</b></div>
-        <div class="kv${typeof se.hol!=="number"?" dim":""}"><span>假日</span><b>${fmt(se.hol)??"待公告"}</b></div>
+        <div class="kv${gridHol===null?" dim":""}"><span>假日</span><b>${gridHol===null?"待公告":fmt(gridHol)}</b></div>
       </div>`;
     const extra = b.extra ? `
       <div class="subtable"><b style="color:var(--tx)">${b.extra.title}</b>：離峰 ${fmt(b.extra.off)}／尖峰 ${fmt(b.extra.peak)}／假日 ${fmt(b.extra.hol)} 元。${b.extra.desc||""}</div>`:"";
     return `<div class="card">
       <div class="brand"><h2>${b.name}</h2><span class="billing">${b.billing}</span></div>
+      ${prBanner}
       <div class="nowrow">
         <span class="nowprice">${priceTxt}</span><span class="unit">元/度</span>
         <span class="tag ${cls(st.period)}">${st.period}</span>
-        <span class="tag season">${isCurSeason?"非夏月":"夏月"}（${se.label}）</span>
+        <span class="tag season">${["tesla","evrun","costco","icharging"].includes(b.id)?se.label:(isCurSeason?"非夏月":"夏月")+"（"+se.label+"）"}</span>
       </div>
       ${grid}${extra}
       <p class="notes">${b.notes.map(n=>"• "+n).join("<br>")}</p>
       ${b.offWin?`<p class="notes">時段：離峰 ${b.offWin}｜尖峰 ${b.peakWin}｜${b.holNote}</p>`:""}
-      <div class="src">費率查證日 ${RATE_DATE}｜來源：${b.src.map(u=>{const L={ "u-power":"U-POWER 官網","starcharger":"星舟 官網","evoasis":"EVOASIS 官網","icharging":"iCharging 官網","npcgas":"NPC 全國加油站 官網"};const k=Object.keys(L).find(k=>u.includes(k));return `<a href="${u}" target="_blank" rel="noopener">${k?L[k]:"electrify.tw 彙整"}</a>`;}).join("、")}｜實際價格以各品牌 App 顯示為準</div>
+      <div class="src">費率查證日 ${RATE_DATE}｜來源：${b.src.map(u=>{const L={ "npcgas.com.tw":"NPC 全國加油站 官網","npc.power.express":"全國特急電 FB","starcharger":"星舟官網","evoasis":"EVOASIS 官網","icharging":"iCharging 官網","instagram.com/p/DhSY":"EVOASIS 官方 IG","instagram.com/p/DhO8":"iCharging 官方 IG","u-power.com.tw/charge":"U-POWER 官網","tesla-taiwan-supercharger-new-price":"Tesla 超充新制（electrify）","electrify.tw/supercharger":"Tesla 超充費率（electrify）","UPOWER.COM.TW":"U-POWER FB（EVRun 優惠）","electrify.tw":"electrify.tw 彙整"};const k=Object.keys(L).find(k=>u.includes(k));return `<a href="${u}" target="_blank" rel="noopener">${k?L[k]:"來源"}</a>`;}).join("、")}｜實際價格以各品牌 App 顯示為準</div>
     </div>`;
   }).join("");
   document.getElementById("foot").innerHTML =
